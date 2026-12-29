@@ -1,3 +1,4 @@
+
 # Minimum Wage Increases and Short-Term Job Stability: Testing for Gendered Effects in the US Labor Market
 
 **Author:** Camilla Santopietro  
@@ -5,6 +6,8 @@
 **Project:** Independent Research — Extension of Undergraduate Thesis  
 **Period:** 2025–2026  
 **Research Areas:** Labor Economics, Gender Inequality, Applied Econometrics  
+
+**[Read the full research paper (PDF)](minimum_wage_and_job_stability.pdf)**
 
 ## Overview
 
@@ -56,7 +59,9 @@ Source: https://github.com/benzipperer/historicalminwage
 
 Minimum wage bindingness is measured through the Kaitz index, defined as the ratio of the statutory minimum wage to the weighted nominal median hourly wage in the corresponding state and month:
 
-**Kaitz Index = Statutory Minimum Wage / Weighted Median Nominal Hourly Wage**
+$$
+K_{st} = \frac{MW_{st}}{\widetilde{w}_{st}}
+$$
 
 Both wages are measured at the state-month level.
 
@@ -70,7 +75,7 @@ The original microdata and intermediate datasets are not distributed through thi
 
 Researchers wishing to execute the analysis should obtain the relevant datasets directly from their original providers, comply with the applicable terms of use and configure the local data paths specified in the notebooks.
 
-The original source datasets are preserved without modification. Data preparation, transformations and the construction of intermediate estimation datasets are documented in the corresponding notebooks.
+Data preparation, transformations and the construction of intermediate estimation datasets are documented in the corresponding notebooks.
 
 ## Empirical Methodology
 
@@ -80,7 +85,7 @@ The empirical investigation comprises three complementary approaches.
 
 Individual-level weighted linear probability models estimate the conditional association between minimum wage bindingness and employment continuity.
 
-The specifications account for individual characteristics, industry composition and fixed effects. Interactions between the Kaitz index and gender allow the estimated association to differ between women and men.
+The specifications account for individual characteristics, industry composition and state and month-year fixed effects. Interactions between the Kaitz index and gender allow the estimated association to differ between women and men.
 
 The analysis includes:
 
@@ -114,8 +119,8 @@ The analysis examines the January 2015 policy comparison using treatment cohorts
 
 Two principal treatment cohorts are considered:
 
-- A broader cohort of states experiencing minimum wage increases in January 2015.
-- An isolated cohort of states experiencing January 2015 increases without earlier policy changes over the relevant pre-treatment period.
+- A broader cohort of 21 states experiencing minimum wage increases in January 2015.
+- An isolated cohort of seven states for which the January 2015 increase was the only increase over the five-year observation period.
 
 Estimates obtained over the initial 2014–2015 estimation window are compared with those obtained over the extended 2011–2015 window.
 
@@ -156,7 +161,7 @@ Gender contrasts are consolidated across individual-level fixed-effects models, 
 
 ### Equivalence Testing
 
-Two One-Sided Tests (TOST) are used to assess whether estimated gender differentials fall within illustrative economic equivalence margins.
+Two One-Sided Tests (TOST) are used to assess whether estimated gender differentials fall within specified economic equivalence margins.
 
 The equivalence margins are expressed in percentage-point terms, retaining the corresponding exposure units for continuous specifications.
 
@@ -182,11 +187,21 @@ The corresponding gender gap widens from approximately 0.4 to 0.9 percentage poi
 
 These descriptive differences motivate the subsequent regression analysis but do not establish a relationship with minimum wage policies.
 
+### Minimum Wage Bindingness
+
+The individual-level fixed-effects analysis identifies an association between higher minimum wage bindingness and a wider employment continuity gap in favor of men.
+
+Across the 50-state sample, a 0.10 increase in the Kaitz index is associated with an increase of approximately 0.158 percentage points in male employment continuity and a decrease of approximately 0.013 percentage points in female employment continuity.
+
+The estimated gender differential is approximately −0.171 percentage points.
+
+These estimates represent conditional associations. Variation in the Kaitz index reflects changes in both statutory minimum wages and prevailing median wages, precluding a direct causal interpretation of the coefficients.
+
 ### Aggregate Employment Effects
 
 The initial policy comparisons do not produce consistent evidence of an aggregate employment continuity response to the January 2015 minimum wage increases.
 
-The analysis of policy-defined treatment cohorts identifies negative aggregate employment continuity estimates in the isolated treatment cohort. These estimates remain comparatively robust across estimation windows, individual treatment-state exclusions and placebo intervention exercises.
+The analysis of policy-defined treatment cohorts identifies negative aggregate employment continuity estimates in the isolated treatment cohort, amounting to approximately 0.33 percentage points at one month and 1.57 percentage points at three months.
 
 The broader treatment cohort does not yield similarly precise evidence of aggregate effects.
 
@@ -221,10 +236,10 @@ The analysis neither establishes a robust causal difference between male and fem
 | File / Directory | Contents |
 |---|---|
 | [`notebooks/`](notebooks/) | Eight sequential Jupyter notebooks containing the complete empirical investigation |
-| [`src/workflow.py`](src/workflow.py) | Shared Python utilities for directory management, weighted calculations, visualization and output export |
-| [`thesis.pdf`](thesis.pdf) | Research paper |
+| [`src/`](src/) | Supporting Python workflow functions |
+| [`minimum_wage_and_job_stability.pdf`](minimum_wage_and_job_stability.pdf) | Full research paper |
 | [`requirements.txt`](requirements.txt) | Python dependencies |
-| [`.gitignore`](.gitignore) | Exclusion rules for local datasets and other files not intended for version control |
+| `.gitignore` | Exclusion rules for local datasets and other files not intended for version control |
 | [`LICENSE`](LICENSE) | Apache License, Version 2.0 |
 | `README.md` | Research overview, methodology, findings and execution instructions |
 
@@ -249,14 +264,14 @@ The notebooks should be executed in the indicated order, as subsequent stages re
 
 ### 1. Obtain the Repository
 
-Clone or download this repository using the GitHub **Code** menu.
-
-Alternatively, clone the repository from the command line:
+Clone the repository:
 
 ```bash
 git clone https://github.com/camillasantopietro/minimum-wage-and-job-stability.git
 cd minimum-wage-and-job-stability
 ```
+
+Alternatively, download the repository using the GitHub **Code** menu.
 
 ### 2. Install Dependencies
 
@@ -266,23 +281,13 @@ From the repository root, install the required Python packages:
 python -m pip install -r requirements.txt
 ```
 
-The notebooks use shared Python utilities defined in `src/workflow.py`. The `src/` directory should remain in the repository root, alongside `notebooks/`, to ensure that these utilities can be imported during execution.
-
 ### 3. Obtain the Source Data
 
 Download the relevant datasets from IPUMS, CEPR and the historical minimum wage database using the links provided in the Data section.
 
-Configure the local input paths specified in the notebooks before executing the analysis.
+Configure the local input and output paths specified in the notebooks before executing the analysis.
 
 The source datasets and intermediate estimation files should be stored locally and are not included in the public repository.
-
-The shared workflow module defines the following local output directories, which are created automatically when the module is imported:
-
-| Directory | Contents |
-|---|---|
-| `data/processed/reconstructed_v2/` | Processed datasets and intermediate estimation files |
-| `reports/tables/` | Exported statistical tables |
-| `reports/figures/` | Exported figures |
 
 ### 4. Execute the Notebooks
 
@@ -302,25 +307,27 @@ The notebooks document the data-processing procedures, methodological choices, e
 
 Intermediate datasets and estimation results are generated throughout the workflow, allowing the individual stages of the analysis to be inspected separately.
 
-Shared functions for weighted calculations, visualization and output export are maintained in `src/workflow.py` to ensure consistency across the notebooks.
-
 All reported specifications, confidence intervals, equivalence margins and identification qualifications are retained irrespective of their conventional statistical significance.
 
 The notebooks can be consulted directly on GitHub. Local execution requires obtaining the source datasets and installing the required Python dependencies.
 
-Independent end-to-end reproduction using newly obtained source datasets has not been verified.
-
 ## Research Paper
 
-The full research paper is available in [`thesis.pdf`](thesis.pdf).
+The full 58-page research paper is available in [`minimum_wage_and_job_stability.pdf`](minimum_wage_and_job_stability.pdf).
 
-The accompanying notebooks contain the empirical analysis and its supporting statistical outputs.
+The paper presents the theoretical framework, literature review, data construction, econometric methodology, empirical results, extended policy evaluation, identification diagnostics, limitations and supplementary statistical results.
+
+The accompanying notebooks contain the empirical implementation and its supporting statistical outputs.
+
+### Suggested Citation
+
+Santopietro, C. (2026). *Minimum Wage Increases and Short-Term Job Stability: Testing for Gendered Effects in the US Labor Market*. Research paper. https://github.com/camillasantopietro/minimum-wage-and-job-stability
 
 ## Data Citations
 
 ### IPUMS CPS Basic Monthly
 
-Flood, S., King, M., Rodgers, R., Ruggles, S., Warren, J. R., Backman, D., Breton, D., Cooper, G., Rivera Drew, J. A., Richards, S., Van Riper, D., & Williams, K. C. W. (2025). *IPUMS CPS: Version 13.0* [dataset]. IPUMS. https://doi.org/10.18128/D030.V13.0
+Flood, S., King, M., Rodgers, R., Ruggles, S., Warren, J. R., Backman, D., Breton, E., Cooper, G., Rivera Drew, J. A., Richards, S., Van Riper, D., & Williams, K. C. W. (2025). *IPUMS CPS: Version 13.0* [dataset]. IPUMS. https://doi.org/10.18128/D030.V13.0
 
 ### CEPR CPS Outgoing Rotation Group (ORG)
 
