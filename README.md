@@ -56,7 +56,7 @@ Source: https://github.com/benzipperer/historicalminwage
 
 Minimum wage bindingness is measured through the Kaitz index, defined as the ratio of the statutory minimum wage to the weighted nominal median hourly wage in the corresponding state and month:
 
-Kaitz Index = Statutory Minimum Wage / Weighted Median Nominal Hourly Wage
+**Kaitz Index = Statutory Minimum Wage / Weighted Median Nominal Hourly Wage**
 
 Both wages are measured at the state-month level.
 
@@ -221,9 +221,10 @@ The analysis neither establishes a robust causal difference between male and fem
 | File / Directory | Contents |
 |---|---|
 | [`notebooks/`](notebooks/) | Eight sequential Jupyter notebooks containing the complete empirical investigation |
+| [`src/workflow.py`](src/workflow.py) | Shared Python utilities for directory management, weighted calculations, visualization and output export |
 | [`thesis.pdf`](thesis.pdf) | Research paper |
 | [`requirements.txt`](requirements.txt) | Python dependencies |
-| `.gitignore` | Exclusion rules for local datasets and other files not intended for version control |
+| [`.gitignore`](.gitignore) | Exclusion rules for local datasets and other files not intended for version control |
 | [`LICENSE`](LICENSE) | Apache License, Version 2.0 |
 | `README.md` | Research overview, methodology, findings and execution instructions |
 
@@ -250,6 +251,13 @@ The notebooks should be executed in the indicated order, as subsequent stages re
 
 Clone or download this repository using the GitHub **Code** menu.
 
+Alternatively, clone the repository from the command line:
+
+```bash
+git clone https://github.com/camillasantopietro/minimum-wage-and-job-stability.git
+cd minimum-wage-and-job-stability
+```
+
 ### 2. Install Dependencies
 
 From the repository root, install the required Python packages:
@@ -258,13 +266,23 @@ From the repository root, install the required Python packages:
 python -m pip install -r requirements.txt
 ```
 
+The notebooks use shared Python utilities defined in `src/workflow.py`. The `src/` directory should remain in the repository root, alongside `notebooks/`, to ensure that these utilities can be imported during execution.
+
 ### 3. Obtain the Source Data
 
 Download the relevant datasets from IPUMS, CEPR and the historical minimum wage database using the links provided in the Data section.
 
-Configure the local input and output paths specified in the notebooks before executing the analysis.
+Configure the local input paths specified in the notebooks before executing the analysis.
 
 The source datasets and intermediate estimation files should be stored locally and are not included in the public repository.
+
+The shared workflow module defines the following local output directories, which are created automatically when the module is imported:
+
+| Directory | Contents |
+|---|---|
+| `data/processed/reconstructed_v2/` | Processed datasets and intermediate estimation files |
+| `reports/tables/` | Exported statistical tables |
+| `reports/figures/` | Exported figures |
 
 ### 4. Execute the Notebooks
 
@@ -284,9 +302,13 @@ The notebooks document the data-processing procedures, methodological choices, e
 
 Intermediate datasets and estimation results are generated throughout the workflow, allowing the individual stages of the analysis to be inspected separately.
 
+Shared functions for weighted calculations, visualization and output export are maintained in `src/workflow.py` to ensure consistency across the notebooks.
+
 All reported specifications, confidence intervals, equivalence margins and identification qualifications are retained irrespective of their conventional statistical significance.
 
 The notebooks can be consulted directly on GitHub. Local execution requires obtaining the source datasets and installing the required Python dependencies.
+
+Independent end-to-end reproduction using newly obtained source datasets has not been verified.
 
 ## Research Paper
 
@@ -298,7 +320,7 @@ The accompanying notebooks contain the empirical analysis and its supporting sta
 
 ### IPUMS CPS Basic Monthly
 
-Flood, S., King, M., Rodgers, R., Ruggles, S., Warren, J. R., Backman, D., Breton, E., Cooper, G., Rivera Drew, J. A., Richards, S., Van Riper, D., & Williams, K. C. W. (2025). *IPUMS CPS: Version 13.0* [dataset]. IPUMS. https://doi.org/10.18128/D030.V13.0
+Flood, S., King, M., Rodgers, R., Ruggles, S., Warren, J. R., Backman, D., Breton, D., Cooper, G., Rivera Drew, J. A., Richards, S., Van Riper, D., & Williams, K. C. W. (2025). *IPUMS CPS: Version 13.0* [dataset]. IPUMS. https://doi.org/10.18128/D030.V13.0
 
 ### CEPR CPS Outgoing Rotation Group (ORG)
 
